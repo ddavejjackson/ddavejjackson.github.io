@@ -101,4 +101,8 @@ function createGroup() {
     `;
 }
 
-document.querySelector('#app').innerHTML = groups.map(createGroup).join("");
+const app = document.getElementById("app");
+
+app.innerHTML = groups
+    .map(createGroup)
+    .join("");
