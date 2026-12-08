@@ -13,7 +13,7 @@ getTime();
 const timeInterval = setInterval(getTime, 1000);
 
 const searchBar = document.getElementById('searchbar');
-const searchButton = document.querySelector('button');
+const searchButton = document.getElementById('searchButton');
 
 function searchFunction() {
     const query = searchBar.value.trim();
@@ -85,17 +85,18 @@ applySavedTheme();
 function createLinkCard(link) {
     return `
         <a class="link-card" href="${link.url}">
-        <span class="link-icon">${link.icon}</span>
-        <span>${link.name}</span>
+            <span class="link-icon">${link.icon}</span>
+            <span>${link.name}</span>
+        </a>
     `;
 }
 
-function createGroup() {
+function createGroup(group) {
     return `
         <section class="link-group">
-            <h2>${groups.title}</h2>
+            <h2>${group.title}</h2>
             <div class="link-grid">
-                ${groups.links.map(createLinkCard).join("")}
+                ${group.links.map(createLinkCard).join("")}
             </div>
         </section>
     `;
