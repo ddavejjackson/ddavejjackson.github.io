@@ -1,37 +1,80 @@
 :root {
-    --background-color: #f4f4f4;
-    --text-color: #222222;
-    --input-background: #ffffff;
-    --input-border: #cccccc;
-}
-
-body.dark-mode {
-    --background-color: #121212;
-    --text-color: #f5f5f5;
-    --input-background: #242424;
-    --input-border: #555555;
+    --page-bg: #f8f9fa;
+    --text-color: #212529;
+    --card-bg: #ffffff;
+    --card-border: rgba(0, 0, 0, 0.125);
+    --card-hover: #f1f3f5;
 }
 
 body {
-    margin: 0;
-    background-color: var(--background-color);
+    background-color: var(--page-bg);
     color: var(--text-color);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-#searchbar {
-    background-color: var(--input-background);
-    color: var(--text-color);
-    border: 1px solid var(--input-border);
-}
-
-#searchbar::placeholder {
-    color: var(--text-color);
-    opacity: 0.65;
+main {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
 }
 
 .theme-button {
-    position: absolute;
-    top: 20px;
-    right: 20px;
+    align-self: flex-end;
+    margin-bottom: 2rem;
+}
+
+.search-area {
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 3rem;
+}
+
+.link-groups {
+    width: 100%;
+    max-width: 900px;
+}
+
+.link-card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--card-border);
+    border-radius: 0.75rem;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.link-card:hover {
+    color: var(--text-color);
+    background-color: var(--card-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.link-icon {
+    min-width: 2.5rem;
+    text-align: center;
+}
+
+.dark-mode {
+    --page-bg: #121212;
+    --text-color: #f8f9fa;
+    --card-bg: #1f1f1f;
+    --card-border: #444;
+    --card-hover: #2c2c2c;
+}
+
+.dark-mode .form-control {
+    background-color: #242424;
+    color: #f8f9fa;
+    border-color: #555;
+}
+
+.dark-mode .form-control::placeholder {
+    color: #adb5bd;
+}
+
+.dark-mode .form-control:focus {
+    background-color: #242424;
+    color: #f8f9fa;
 }

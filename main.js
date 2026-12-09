@@ -84,18 +84,33 @@ applySavedTheme();
 
 function createLinkCard(link) {
     return `
-        <a class="link-card" href="${link.url}">
-            <span class="link-icon">${link.icon}</span>
-            <span>${link.name}</span>
-        </a>
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a
+                class="card link-card h-100 text-decoration-none"
+                href="${link.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <div class="card-body d-flex align-items-center gap-3">
+                    <span class="link-icon fs-2">${link.icon}</span>
+
+                    <span class="card-title mb-0">
+                        ${link.name}
+                    </span>
+                </div>
+            </a>
+        </div>
     `;
 }
 
 function createGroup(group) {
     return `
-        <section class="link-group">
-            <h2>${group.title}</h2>
-            <div class="link-grid">
+        <section class="link-group w-100 mb-5">
+            <h2 class="h4 text-center mb-3">
+                ${group.title}
+            </h2>
+
+            <div class="row g-3">
                 ${group.links.map(createLinkCard).join("")}
             </div>
         </section>
